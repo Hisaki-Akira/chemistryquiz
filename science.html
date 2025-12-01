@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化学反応式マスタークイズ</title>
+    <!-- Tailwind CSSを読み込みます -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Interフォントを適用します */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* 解答ボタンのホバー/選択時のスタイル */
+        .option-btn:hover {
+            background-color: #f0f9ff; /* light-blue-50 */
+        }
+        .option-btn.selected {
+            border-color: #3b82f6; /* blue-500 */
+            background-color: #dbeafe; /* blue-100 */
+            box-shadow: 0 0 0 2px #bfdbfe; /* blue-200 */
+        }
+        .option-btn.correct {
+            border-color: #16a34a; /* green-600 */
+            background-color: #dcfce7; /* green-100 */
+            color: #15803d; /* green-700 */
+        }
+        .option-btn.incorrect {
+            border-color: #dc2626; /* red-600 */
+            background-color: #fee2e2; /* red-100 */
+            color: #b91c1c; /* red-700 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- クイズのJSONデータをここに埋め込みます -->
+    <script id="quiz-data" type="application/json">
+    {
+      "Oi": [
+        {
+          "QFa": 0,
+          "question": "炭酸水素ナトリウム（$\\text{NaHCO}_3$）の熱分解で発生する気体と、その確認方法の正しい組み合わせはどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "炭酸水素ナトリウム（\\text{NaHCO}_3）の熱分解で発生する気体と、その確認方法の正しい組み合わせはどれですか？",
+                "annotations": [
+                  { "start": 10, "end": 24, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "この反応では、水と白い固体も残ります。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "この反応では、水と白い固体も残ります。"
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "酸素（$\\text{O}_2$）が発生し、火のついた線香が激しく燃える。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "酸素（\\text{O}_2）が発生し、火のついた線香が激しく燃える。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "酸素（$\\text{O}_2$）が発生するのは、酸化銀の熱分解や水の電気分解（陽極）です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "酸素（\\text{O}_2）が発生するのは、酸化銀の熱分解や水の電気分解（陽極）です。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "二酸化炭素（$\\text{CO}_2$）が発生し、石灰水が白くにごる。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "二酸化炭素（\\text{CO}_2）が発生し、石灰水が白くにごる。",
+                    "annotations": [
+                      { "start": 6, "end": 17, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "炭酸水素ナトリウムの熱分解では二酸化炭素が発生し、これは石灰水を白くにごらせる性質があります。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "炭酸水素ナトリウムの熱分解では二酸化炭素が発生し、これは石灰水を白くにごらせる性質があります。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "水素（$\\text{H}_2$）が発生し、火を近づけるとポンッと鳴る。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水素（\\text{H}_2）が発生し、火を近づけるとポンッと鳴る。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "水素（$\\text{H}_2$）が発生するのは、マグネシウムや鉄と塩酸の反応、または水の電気分解（陰極）です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水素（\\text{H}_2）が発生するのは、マグネシウムや鉄と塩酸の反応、または水の電気分解（陰極）です。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "塩素（$\\text{Cl}_2$）が発生し、刺激臭がする。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩素（\\text{Cl}_2）が発生し、刺激臭がする。",
+                    "annotations": [
+                      { "start": 3, "end": 14, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "塩素（$\\text{Cl}_2$）が発生するのは、塩化銅水溶液の電気分解（陽極）です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩素（\\text{Cl}_2）が発生するのは、塩化銅水溶液の電気分解（陽極）です。",
+                    "annotations": [
+                      { "start": 3, "end": 14, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "酸化銀（$\\text{Ag}_2\\text{O}$）の熱分解を表す化学反応式として正しいものはどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "酸化銀（\\text{Ag}_2\\text{O}）の熱分解を表す化学反応式として正しいものはどれですか？",
+                "annotations": [
+                  { "start": 4, "end": 23, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "反応の前後で、銀（Ag）と酸素（O）の原子の数を合わせる必要があります。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "反応の前後で、銀（Ag）と酸素（O）の原子の数を合わせる必要があります。"
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "$2\\text{Ag}_2\\text{O} \\rightarrow 4\\text{Ag} + \\text{O}_2$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "2\\text{Ag}_2\\text{O} \\rightarrow 4\\text{Ag} + \\text{O}_2",
+                    "annotations": [
+                      { "start": 0, "end": 56, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "この式は、反応物（酸化銀）と生成物（銀と酸素）の種類、および原子の数が正しく保存されています。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "この式は、反応物（酸化銀）と生成物（銀と酸素）の種類、および原子の数が正しく保存されています。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "$\\text{Ag}_2\\text{O} \\rightarrow \\text{Ag} + \\text{O}_2$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "\\text{Ag}_2\\text{O} \\rightarrow \\text{Ag} + \\text{O}_2",
+                    "annotations": [
+                      { "start": 0, "end": 54, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "これでは酸素原子の数が合っていません（左辺1、右辺2）。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "これでは酸素原子の数が合っていません（左辺1、右辺2）。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "$2\\text{NaHCO}_3 \\rightarrow \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "2\\text{NaHCO}_3 \\rightarrow \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2",
+                    "annotations": [
+                      { "start": 0, "end": 85, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "これは炭酸水素ナトリウムの熱分解の式です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "これは炭酸水素ナトリウムの熱分解の式です。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "$2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2",
+                    "annotations": [
+                      { "start": 0, "end": 56, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "これは水の電気分解の式です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "これは水の電気分解の式です。"
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "水の電気分解（$\\text{H}_2\\text{O}$）を行う際、電気を通しやすくするために少量の水酸化ナトリウムを加えます。このとき、陰極（−）と陽極（＋）で発生する気体の組み合わせとして正しいものはどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "水の電気分解（\\text{H}_2\\text{O}）を行う際、電気を通しやすくするために少量の水酸化ナトリウムを加えます。このとき、陰極（−）と陽極（＋）で発生する気体の組み合わせとして正しいものはどれですか？",
+                "annotations": [
+                  { "start": 7, "end": 25, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "「水」は$\\text{H}_2\\text{O}$です。$\\text{H}$と$\\text{O}$がそれぞれどちらの電極に集まるか考えてみましょう。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "「水」は$\\text{H}_2\\text{O}です。\\text{H}と\\text{O}$がそれぞれどちらの電極に集まるか考えてみましょう。",
+                "annotations": [
+                  { "start": 23, "end": 26, "type": 2 },
+                  { "start": 34, "end": 35, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "陰極（−）：酸素、 陽極（＋）：水素",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "陰極（−）：酸素、 陽極（＋）：水素"
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "発生する気体が逆です。水素は陽イオン（$\\text{H}^+$）が関係し、酸素は陰イオン（$\\text{OH}^-$）が関係します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "発生する気体が逆です。水素は陽イオン（\\text{H}^+）が関係し、酸素は陰イオン（\\text{OH}^-）が関係します。",
+                    "annotations": [
+                      { "start": 19, "end": 29, "type": 2 },
+                      { "start": 43, "end": 54, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "陰極（−）：水素、 陽極（＋）：酸素",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "陰極（−）：水素、 陽極（＋）：酸素"
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "陰極（マイナス極）には陽イオン（$\\text{H}^+$）が引き寄せられて水素が、陽極（プラス極）には陰イオン（$\\text{OH}^-$）が引き寄せられて酸素が発生します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "陰極（マイナス極）には陽イオン（\\text{H}^+）が引き寄せられて水素が、陽極（プラス極）には陰イオン（\\text{OH}^-）が引き寄せられて酸素が発生します。",
+                    "annotations": [
+                      { "start": 16, "end": 26, "type": 2 },
+                      { "start": 54, "end": 65, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "陰極（−）：水素、 陽極（＋）：塩素",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "陰極（−）：水素、 陽極（＋）：塩素"
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "塩素は塩化銅水溶液の電気分解で発生します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩素は塩化銅水溶液の電気分解で発生します。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "陰極（−）：銅、 陽極（＋）：酸素",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "陰極（−）：銅、 陽極（＋）：酸素"
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "銅が析出するのは塩化銅水溶液の電気分解です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "銅が析出するのは塩化銅水溶液の電気分解です。"
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "水の電気分解において、陰極（−）で発生する気体の体積は、陽極（＋）で発生する気体の体積の何倍ですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "水の電気分解において、陰極（−）で発生する気体の体積は、陽極（＋）で発生する気体の体積の何倍ですか？"
+              }
+            ]
+          },
+          "hint": "化学反応式 $2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$ の係数比を見てください。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "化学反応式 2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2 の係数比を見てください。",
+                "annotations": [
+                  { "start": 6, "end": 62, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "約 0.5 倍",
+              "ZCb": { "children": [{ "nodeType": 12, "text": "約 0.5 倍" }] },
+              "Ir": false,
+              "JH": "陽極（酸素）と陰極（水素）の体積比が逆になっています。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "陽極（酸素）と陰極（水素）の体積比が逆になっています。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "約 1 倍 (同じ)",
+              "ZCb": {
+                "children": [
+                  { "nodeType": 12, "text": "約 1 倍 (同じ)" }
+                ]
+              },
+              "Ir": false,
+              "JH": "反応式 $2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$ を見ると、生成する分子の比が異なります。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "反応式 2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2 を見ると、生成する分子の比が異なります。",
+                    "annotations": [
+                      { "start": 4, "end": 60, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "約 2 倍",
+              "ZCb": { "children": [{ "nodeType": 12, "text": "約 2 倍" }] },
+              "Ir": true,
+              "JH": "反応式 $2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2$ の通り、水素（陰極）は酸素（陽極）の2倍の体積が発生します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "反応式 2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2 + \\text{O}_2 の通り、水素（陰極）は酸素（陽極）の2倍の体積が発生します。",
+                    "annotations": [
+                      { "start": 4, "end": 60, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "約 4 倍",
+              "ZCb": { "children": [{ "nodeType": 12, "text": "約 4 倍" }] },
+              "Ir": false,
+              "JH": "体積比は2:1であり、4倍ではありません。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "体積比は2:1であり、4倍ではありません。"
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "塩化銅（$\\text{CuCl}_2$）水溶液を電気分解したとき、陽極（＋）で起こる変化として正しいものはどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "塩化銅（\\text{CuCl}_2）水溶液を電気分解したとき、陽極（＋）で起こる変化として正しいものはどれですか？",
+                "annotations": [
+                  { "start": 4, "end": 17, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "陽極（＋）には陰イオンが引き寄せられます。塩化銅水溶液中の陰イオンは何でしょうか？",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "陽極（＋）には陰イオンが引き寄せられます。塩化銅水溶液中の陰イオンは何でしょうか？"
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "銅（$\\text{Cu}$）が付着する。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "銅（\\text{Cu}）が付着する。",
+                    "annotations": [
+                      { "start": 2, "end": 11, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "銅（$\\text{Cu}$）は陽イオン（$\\text{Cu}^{2+}$）なので、陰極（−）に引き寄せられて付着します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "銅（\\text{Cu}）は陽イオン（\\text{Cu}^{2+}）なので、陰極（−）に引き寄せられて付着します。",
+                    "annotations": [
+                      { "start": 2, "end": 11, "type": 2 },
+                      { "start": 18, "end": 32, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "水素（$\\text{H}_2$）が発生する。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水素（\\text{H}_2）が発生する。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "塩化物イオン（$\\text{Cl}^-$）があるため、水（$\\text{H}_2\\text{O}$）よりも塩素が発生しやすいです。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩化物イオン（\\text{Cl}^-）があるため、水（\\text{H}_2\\text{O}）よりも塩素が発生しやすいです。",
+                    "annotations": [
+                      { "start": 7, "end": 18, "type": 2 },
+                      { "start": 27, "end": 45, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "刺激臭のある黄緑色の気体（$\\text{Cl}_2$）が発生する。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "刺激臭のある黄緑色の気体（\\text{Cl}_2）が発生する。",
+                    "annotations": [
+                      { "start": 13, "end": 24, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "塩化物イオン（$\\text{Cl}^-$）が陽極（＋）に引き寄せられ、電子を失って塩素（$\\text{Cl}_2$）が発生します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩化物イオン（\\text{Cl}^-）が陽極（＋）に引き寄せられ、電子を失って塩素（\\text{Cl}_2）が発生します。",
+                    "annotations": [
+                      { "start": 7, "end": 18, "type": 2 },
+                      { "start": 42, "end": 53, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "酸素（$\\text{O}_2$）が発生する。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "酸素（\\text{O}_2）が発生する。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "水溶液中には水分子もありますが、塩化物イオン（$\\text{Cl}^-$）の方がイオン化傾向が大きく、陽極で反応しやすいです。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水溶液中には水分子もありますが、塩化物イオン（\\text{Cl}^-）の方がイオン化傾向が大きく、陽極で反応しやすいです。",
+                    "annotations": [
+                      { "start": 23, "end": 34, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "塩化銅水溶液の電気分解を進めると、水溶液の青色がうすくなるのはなぜですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "塩化銅水溶液の電気分解を進めると、水溶液の青色がうすくなるのはなぜですか？"
+              }
+            ]
+          },
+          "hint": "塩化銅水溶液の「青色」の原因となっているイオンが何かを考えてみましょう。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "塩化銅水溶液の「青色」の原因となっているイオンが何かを考えてみましょう。"
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "塩素イオン（$\\text{Cl}^-$）が減るため。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩素イオン（\\text{Cl}^-）が減るため。",
+                    "annotations": [
+                      { "start": 6, "end": 17, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "塩素イオンは無色透明です。水溶液の青色の原因ではありません。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩素イオンは無色透明です。水溶液の青色の原因ではありません。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "銅イオン（$\\text{Cu}^{2+}$）が減るため。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "銅イオン（\\text{Cu}^{2+}）が減るため。",
+                    "annotations": [
+                      { "start": 5, "end": 19, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "水溶液の青色は銅イオン（$\\text{Cu}^{2+}$）によるものです。これが陰極で銅（$\\text{Cu}$）として析出するため、イオンが減り色がうすくなります。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水溶液の青色は銅イオン（\\text{Cu}^{2+}）によるものです。これが陰極で銅（\\text{Cu}）として析出するため、イオンが減り色がうすくなります。",
+                    "annotations": [
+                      { "start": 12, "end": 26, "type": 2 },
+                      { "start": 43, "end": 52, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "水（$\\text{H}_2\\text{O}$）が減るため。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水（\\text{H}_2\\text{O}）が減るため。",
+                    "annotations": [
+                      { "start": 2, "end": 20, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "水の電気分解もわずかに起こりますが、色の変化の主な原因ではありません。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水の電気分解もわずかに起こりますが、色の変化の主な原因ではありません。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "陽極（＋）が溶け出すため。",
+              "ZCb": {
+                "children": [
+                  { "nodeType": 12, "text": "陽極（＋）が溶け出すため。" }
+                ]
+              },
+              "Ir": false,
+              "JH": "電極に炭素棒などを使っている場合、電極自体が溶けるのではなく、イオンが反応します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "電極に炭素棒などを使っている場合、電極自体が溶けるのではなく、イオンが反応します。"
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "鉄（$\\text{Fe}$）と硫黄（$\\text{S}$）を加熱してできる硫化鉄（$\\text{FeS}$）について、正しく述べているものはどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "鉄（\\text{Fe}）と硫黄（\\text{S}）を加熱してできる硫化鉄（\\text{FeS}）について、正しく述べているものはどれですか？",
+                "annotations": [
+                  { "start": 2, "end": 11, "type": 2 },
+                  { "start": 16, "end": 24, "type": 2 },
+                  { "start": 37, "end": 47, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "化学変化（化合）によって、もとの物質とは性質が「変わる」ことがポイントです。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "化学変化（化合）によって、もとの物質とは性質が「変わる」ことがポイントです。"
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "磁石に強く引きつけられる。",
+              "ZCb": {
+                "children": [
+                  { "nodeType": 12, "text": "磁石に強く引きつけられる。" }
+                ]
+              },
+              "Ir": false,
+              "JH": "硫化鉄（$\\text{FeS}$）は、もとの鉄（$\\text{Fe}$）とは異なり、磁石にはほとんど付かなくなります。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "硫化鉄（\\text{FeS}）は、もとの鉄（\\text{Fe}）とは異なり、磁石にはほとんど付かなくなります。",
+                    "annotations": [
+                      { "start": 4, "end": 14, "type": 2 },
+                      { "start": 22, "end": 31, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "うすい塩酸を加えると、酸素（$\\text{O}_2$）が発生する。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "うすい塩酸を加えると、酸素（\\text{O}_2）が発生する。",
+                    "annotations": [
+                      { "start": 14, "end": 24, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "硫化鉄（$\\text{FeS}$）に塩酸を加えると、硫化水素（$\\text{H}_2\\text{S}$）が発生します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "硫化鉄（\\text{FeS}）に塩酸を加えると、硫化水素（\\text{H}_2\\text{S}）が発生します。",
+                    "annotations": [
+                      { "start": 4, "end": 14, "type": 2 },
+                      { "start": 29, "end": 47, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "黒色の固体であり、もとの鉄や硫黄とは異なる性質を持つ。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "黒色の固体であり、もとの鉄や硫黄とは異なる性質を持つ。"
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "化学変化によって、もとの物質（鉄と硫黄）とは異なる新しい物質（硫化鉄）が生成されます。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "化学変化によって、もとの物質（鉄と硫黄）とは異なる新しい物質（硫化鉄）が生成されます。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "黄色の固体である。",
+              "ZCb": {
+                "children": [
+                  { "nodeType": 12, "text": "黄色の固体である。" }
+                ]
+              },
+              "Ir": false,
+              "JH": "黄色いのは反応前の硫黄（$\\text{S}$）です。硫化鉄（$\\text{FeS}$）は黒色です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "黄色いのは反応前の硫黄（\\text{S}）です。硫化鉄（\\text{FeS}）は黒色です。",
+                    "annotations": [
+                      { "start": 12, "end": 20, "type": 2 },
+                      { "start": 28, "end": 38, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "マグネシウム（$\\text{Mg}$）とうすい塩酸（$\\text{HCl}$）が反応したときの化学反応式として正しいものはどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "マグネシウム（\\text{Mg}）とうすい塩酸（\\text{HCl}）が反応したときの化学反応式として正しいものはどれですか？",
+                "annotations": [
+                  { "start": 7, "end": 16, "type": 2 },
+                  { "start": 24, "end": 34, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "マグネシウムイオンは $\\text{Mg}^{2+}$、塩化物イオンは $\\text{Cl}^-$ です。発生する気体は水素（$\\text{H}_2$）です。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "マグネシウムイオンは \\text{Mg}^{2+}、塩化物イオンは \\text{Cl}^- です。発生する気体は水素（\\text{H}_2）です。",
+                "annotations": [
+                  { "start": 11, "end": 25, "type": 2 },
+                  { "start": 34, "end": 45, "type": 2 },
+                  { "start": 59, "end": 69, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "$\\text{Mg} + \\text{HCl} \\rightarrow \\text{MgCl} + \\text{H}$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "\\text{Mg} + \\text{HCl} \\rightarrow \\text{MgCl} + \\text{H}",
+                    "annotations": [
+                      { "start": 0, "end": 57, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "水素は単原子（H）ではなく分子（$\\text{H}_2$）として発生します。また、塩化マグネシウムの化学式が異なります（Mgは2価、Clは1価）。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水素は単原子（H）ではなく分子（\\text{H}_2）として発生します。また、塩化マグネシウムの化学式が異なります（Mgは2価、Clは1価）。",
+                    "annotations": [
+                      { "start": 16, "end": 26, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "$\\text{Fe} + \\text{S} \\rightarrow \\text{FeS}$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "\\text{Fe} + \\text{S} \\rightarrow \\text{FeS}",
+                    "annotations": [
+                      { "start": 0, "end": 43, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "これは鉄と硫黄の反応式です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "これは鉄と硫黄の反応式です。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "$\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2",
+                    "annotations": [
+                      { "start": 0, "end": 62, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "この式は、反応物と生成物が正しく、原子の数も合っています（Mg:1, H:2, Cl:2）。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "この式は、反応物と生成物が正しく、原子の数も合っています（Mg:1, H:2, Cl:2）。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "$\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2\\text{O}$",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2\\text{O}",
+                    "annotations": [
+                      { "start": 0, "end": 70, "type": 2 }
+                    ]
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "この反応では水（$\\text{H}_2\\text{O}$）は生成されず、水素（$\\text{H}_2$）が発生します。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "この反応では水（\\text{H}_2\\text{O}）は生成されず、水素（\\text{H}_2）が発生します。",
+                    "annotations": [
+                      { "start": 8, "end": 26, "type": 2 },
+                      { "start": 37, "end": 47, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "マグネシウム（$\\text{Mg}$）や鉄（$\\text{Fe}$）が塩酸（$\\text{HCl}$）と反応したときに発生する気体（水素 $\\text{H}_2$）の確認方法はどれですか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "マグネシウム（\\text{Mg}）や鉄（\\text{Fe}）が塩酸（\\text{HCl}）と反応したときに発生する気体（水素 \\text{H}_2）の確認方法はどれですか？",
+                "annotations": [
+                  { "start": 7, "end": 16, "type": 2 },
+                  { "start": 20, "end": 29, "type": 2 },
+                  { "start": 34, "end": 44, "type": 2 },
+                  { "start": 63, "end": 73, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "この気体は、酸素と反応して水ができる、とても燃えやすい気体です。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "この気体は、酸素と反応して水ができる、とても燃えやすい気体です。"
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "石灰水に通し、白くにごるか調べる。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "石灰水に通し、白くにごるか調べる。"
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "これは二酸化炭素（$\\text{CO}_2$）の確認方法です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "これは二酸化炭素（\\text{CO}_2）の確認方法です。",
+                    "annotations": [
+                      { "start": 9, "end": 20, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "火のついた線香を入れ、激しく燃えるか調べる。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "火のついた線香を入れ、激しく燃えるか調べる。"
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "これは酸素（$\\text{O}_2$）の確認方法です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "これは酸素（\\text{O}_2）の確認方法です。",
+                    "annotations": [
+                      { "start": 6, "end": 16, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "マッチの火を近づけ、「ポンッ」と音を立てて燃えるか調べる。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "マッチの火を近づけ、「ポンッ」と音を立てて燃えるか調べる。"
+                  }
+                ]
+              },
+              "Ir": true,
+              "JH": "水素（$\\text{H}_2$）は燃えやすい気体で、空気と混zって点火すると特有の音を出します（爆鳴気）。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "水素（\\text{H}_2）は燃えやすい気体で、空気と混zって点火すると特有の音を出します（爆鳴気）。",
+                    "annotations": [
+                      { "start": 3, "end": 13, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "鼻でにおいをかぎ、刺激臭がするか調べる。",
+              "ZCb": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "鼻でにおいをかぎ、刺激臭がするか調べる。"
+                  }
+                ]
+              },
+              "Ir": false,
+              "JH": "刺激臭があるのは塩素（$\\text{Cl}_2$）、腐卵臭があるのは硫化水素（$\\text{H}_2\\text{S}$）です。水素は無臭です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "刺激臭があるのは塩素（\\text{Cl}_2）、腐卵臭があるのは硫化水素（\\text{H}_2\\text{S}）です。水素は無臭です。",
+                    "annotations": [
+                      { "start": 11, "end": 22, "type": 2 },
+                      { "start": 37, "end": 55, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        },
+        {
+          "QFa": 0,
+          "question": "鉄（$\\text{Fe}$）が塩酸（$\\text{HCl}$）と反応して水素（$\\text{H}_2$）が発生したとき、水溶液は何色になりますか？",
+          "uAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "鉄（\\text{Fe}）が塩酸（\\text{HCl}）と反応して水素（\\text{H}_2）が発生したとき、水溶液は何色になりますか？",
+                "annotations": [
+                  { "start": 2, "end": 11, "type": 2 },
+                  { "start": 16, "end": 26, "type": 2 },
+                  { "start": 35, "end": 45, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "hint": "この反応でできる物質は $\\text{FeCl}_2$（塩化鉄(II)）です。このイオンの色を思い出してください。",
+          "sAc": {
+            "children": [
+              {
+                "nodeType": 12,
+                "text": "この反応でできる物質は \\text{FeCl}_2（塩化鉄(II)）です。このイオンの色を思い出してください。",
+                "annotations": [
+                  { "start": 12, "end": 25, "type": 2 }
+                ]
+              }
+            ]
+          },
+          "MB": [
+            {
+              "text": "無色透明",
+              "ZCb": { "children": [{ "nodeType": 12, "text": "無色透明" }] },
+              "Ir": false,
+              "JH": "塩酸は無色ですが、反応によって生成される物質が色を持つ場合があります。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "塩酸は無色ですが、反応によって生成される物質が色を持つ場合があります。"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "青色",
+              "ZCb": { "children": [{ "nodeType": 12, "text": "青色" }] },
+              "Ir": false,
+              "JH": "青色は銅イオン（$\\text{Cu}^{2+}$）の色です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "青色は銅イオン（\\text{Cu}^{2+}）の色です。",
+                    "annotations": [
+                      { "start": 8, "end": 22, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "黄緑色（淡緑色）",
+              "ZCb": {
+                "children": [
+                  { "nodeType": 12, "text": "黄緑色（淡緑色）" }
+                ]
+              },
+              "Ir": true,
+              "JH": "鉄（II）イオン（$\\text{Fe}^{2+}$）が水溶液中に溶け出すため、うすい緑色（淡緑色）になります。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "鉄（II）イオン（\\text{Fe}^{2+}）が水溶液中に溶け出すため、うすい緑色（淡緑色）になります。",
+                    "annotations": [
+                      { "start": 9, "end": 23, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "text": "黒色",
+              "ZCb": { "children": [{ "nodeType": 12, "text": "黒色" }] },
+              "Ir": false,
+              "JH": "黒色は硫化鉄（$\\text{FeS}$）や硫化銅（$\\text{CuS}$）など、固体の色です。",
+              "dFa": {
+                "children": [
+                  {
+                    "nodeType": 12,
+                    "text": "黒色は硫化鉄（\\text{FeS}）や硫化銅（\\text{CuS}）など、固体の色です。",
+                    "annotations": [
+                      { "start": 7, "end": 17, "type": 2 },
+                      { "start": 23, "end": 33, "type": 2 }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "aD": 0
+        }
+      ],
+      "Ti": 0,
+      "aB": {
+        "IH": {
+          "Jqa": 0,
+          "U6": 0,
+          "Aka": 0,
+          "Npa": 0,
+          "accuracy": 0
+        },
+        "Kba": [],
+        "vV": [],
+        "QS": []
+      },
+      "vp": [],
+      "pF": 0,
+      "name": "",
+      "Dk": {
+        "showAnswerFeedback": false,
+        "showTimer": true,
+        "showHint": false
+      }
+    }
+    </script>
+
+    <!-- モード選択画面 -->
+    <div id="mode-selection" class="w-full max-w-lg mx-auto bg-white shadow-xl rounded-lg overflow-hidden text-center p-8">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">化学反応式マスタークイズ</h1>
+        <p class="text-gray-600 mb-8">挑戦するモードを選んでください。</p>
+        <div class="space-y-4">
+            <button id="start-mc-btn" class="w-full px-6 py-4 bg-blue-600 text-white rounded-md font-semibold text-lg hover:bg-blue-700 transition-colors">
+                選択式クイズ
+            </button>
+            <button id="start-input-btn" class="w-full px-6 py-4 bg-green-600 text-white rounded-md font-semibold text-lg hover:bg-green-700 transition-colors">
+                タイムアタック (化学反応式)
+            </button>
+            <button id="start-element-btn" class="w-full px-6 py-4 bg-purple-600 text-white rounded-md font-semibold text-lg hover:bg-purple-700 transition-colors">
+                タイムアタック (元素記号)
+            </button>
+        </div>
+    </div>
+
+
+    <!-- クイズのコンテナ（選択式） -->
+    <div id="multiple-choice-quiz" class="w-full max-w-2xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden hidden">
+        
+        <!-- ヘッダー -->
+        <div class="p-6 bg-blue-600 text-white">
+            <h1 class="text-2xl font-bold">化学反応式マスタークイズ</h1>
+            <p class="text-sm opacity-90">化学のテスト勉強を頑張ろう！</p>
+        </div>
+
+        <!-- クイズ本体（JSで内容が挿入されます） -->
+        <div id="quiz-body" class="p-6 md:p-8">
+            <!-- 質問文 -->
+            <div class="mb-6">
+                <span id="question-number" class="text-blue-600 font-semibold"></span>
+                <h2 id="question-text" class="text-xl font-semibold text-gray-800 leading-relaxed"></h2>
+            </div>
+
+            <!-- 選択肢 -->
+            <div id="options-container" class="space-y-3">
+                <!-- JSで選択肢ボタンが挿入されます -->
+            </div>
+
+            <!-- ヒントと解説 -->
+            <div id="feedback-container" class="mt-6 space-y-4">
+                <div id="hint-box" class="hidden p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <p class="text-sm font-semibold text-yellow-800">ヒント</p>
+                    <p id="hint-text" class="text-sm text-yellow-700"></p>
+                </div>
+                <div id="rationale-box" class="hidden p-4 rounded-lg">
+                    <p id="rationale-label" class="text-sm font-semibold"></p>
+                    <p id="rationale-text" class="text-sm"></p>
+                </div>
+            </div>
+
+            <!-- ナビゲーション -->
+            <div class="mt-8 flex justify-between items-center">
+                <button id="hint-btn" class="px-4 py-2 bg-yellow-400 text-yellow-900 rounded-md font-semibold text-sm hover:bg-yellow-300 transition-colors">ヒントを見る</button>
+                <button id="next-btn" class="px-6 py-3 bg-blue-600 text-white rounded-md font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    次へ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- クイズのコンテナ（タイムアタック入力式） -->
+    <div id="input-challenge-quiz" class="w-full max-w-2xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden hidden">
+        <!-- ヘッダー -->
+        <div class="p-6 bg-green-600 text-white flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">タイムアタック</h1>
+                <p class="text-sm opacity-90">化学反応式を入力しよう！</p>
+            </div>
+            <div class="text-right">
+                <div class="text-sm opacity-90">残り時間</div>
+                <div id="timer" class="text-3xl font-bold">60</div>
+            </div>
+        </div>
+
+        <!-- クイズ本体 -->
+        <div class="p-6 md:p-8">
+            <div class="mb-4">
+                <span id="input-score" class="text-lg text-green-700 font-semibold">スコア: 0</span>
+            </div>
+            
+            <!-- 質問文 -->
+            <div class="mb-4">
+                <p class="text-gray-600">以下の反応の化学反応式を入力してください:</p>
+                <h2 id="input-question-text" class="text-xl font-semibold text-gray-800 leading-relaxed"></h2>
+            </div>
+            
+            <!-- 入力フォーム -->
+            <form id="input-form">
+                <input type="text" id="chem-input" placeholder="例: 2H2 + O2 -> 2H2O" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button id="submit-answer-btn" type="submit" class="mt-4 w-full px-6 py-3 bg-green-600 text-white rounded-md font-semibold hover:bg-green-700 transition-colors">
+                    回答
+                </button>
+            </form>
+
+            <!-- フィードバック -->
+            <div id="input-feedback" class="mt-4 p-4 rounded-lg text-sm h-24"></div>
+        </div>
+    </div>
+
+
+    <!-- クイズのコンテナ（タイムアタック 元素記号） -->
+    <div id="element-symbol-quiz" class="w-full max-w-2xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden hidden">
+        <!-- ヘッダー -->
+        <div class="p-6 bg-purple-600 text-white flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">元素記号タイムアタック</h1>
+                <p class="text-sm opacity-90">和名を元素記号で入力しよう！</p>
+            </div>
+            <div class="text-right">
+                <div class="text-sm opacity-90">残り時間</div>
+                <div id="element-timer" class="text-3xl font-bold">60</div>
+            </div>
+        </div>
+
+        <!-- クイズ本体 -->
+        <div class="p-6 md:p-8">
+            <div class="mb-4">
+                <span id="element-score" class="text-lg text-purple-700 font-semibold">スコア: 0</span>
+            </div>
+            
+            <!-- 質問文 -->
+            <div class="mb-4">
+                <p class="text-gray-600">この元素の記号は？:</p>
+                <h2 id="element-question-text" class="text-3xl font-semibold text-gray-800 leading-relaxed text-center my-4"></h2>
+            </div>
+            
+            <!-- 入力フォーム -->
+            <form id="element-form">
+                <input type="text" id="element-input" placeholder="例: H" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-center text-lg" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button id="element-submit-btn" type="submit" class="mt-4 w-full px-6 py-3 bg-purple-600 text-white rounded-md font-semibold hover:bg-purple-700 transition-colors">
+                    回答
+                </button>
+            </form>
+
+            <!-- フィードバック -->
+            <div id="element-feedback" class="mt-4 p-4 rounded-lg text-sm h-24"></div>
+        </div>
+    </div>
+
+
+    <!-- 結果表示（共通） -->
+    <div id="results-screen" class="hidden w-full max-w-lg mx-auto bg-white shadow-xl rounded-lg overflow-hidden p-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">終了！</h2>
+            <p class="text-xl text-gray-600 mb-6">あなたのスコアは...</p>
+            <div class="text-6xl font-extrabold text-blue-600 mb-8">
+                <span id="score"></span>
+            </div>
+            <p id="total-questions-text" class="text-gray-600 mb-8"></p>
+        </div>
+        
+        <!-- 間違えた問題の表示エリア -->
+        <div id="missed-questions-container" class="mt-6 text-left max-h-60 overflow-y-auto p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <!-- JSで内容が挿入されます -->
+        </div>
+
+        <button id="restart-btn" class="w-full max-w-xs mx-auto px-6 py-3 bg-blue-600 text-white rounded-md font-semibold text-lg hover:bg-blue-700 transition-colors mt-8">
+            モード選択に戻る
+        </button>
+    </div>
+
+
+    <script>
+        // --- タイムアタックモード用のデータ (化学反応式) ---
+        const inputQuizData = [
+            { question: "炭酸水素ナトリウムの熱分解", answer: "2NaHCO3 -> Na2CO3 + H2O + CO2" },
+            { question: "酸化銀の熱分解", answer: "2Ag2O -> 4Ag + O2" },
+            { question: "水の電気分解", answer: "2H2O -> 2H2 + O2" },
+            { question: "鉄と硫黄の化学変化", answer: "Fe + S -> FeS" },
+            { question: "マグネシウムと塩酸の反応", answer: "Mg + 2HCl -> MgCl2 + H2" },
+            { question: "銅と硫黄の化学変化", answer: "Cu + S -> CuS" },
+            { question: "鉄の塩酸との反応", answer: "Fe + 2HCl -> FeCl2 + H2" }
+        ];
+        let shuffledInputQuestions = [];
+        let currentInputQuestionIndex = 0;
+        let inputScore = 0;
+        let timerId = null;
+        let timeLeft = 60;
+        let missedInputQuestions = []; 
+
+        // --- タイムアタックモード用のデータ (元素記号) ---
+        const elementQuizData = [
+            { name: "水素", symbol: "H" }, { name: "ヘリウム", symbol: "He" },
+            { name: "リチウム", symbol: "Li" }, { name: "ベリリウム", symbol: "Be" },
+            { name: "ホウ素", symbol: "B" }, { name: "炭素", symbol: "C" },
+            { name: "窒素", symbol: "N" }, { name: "酸素", symbol: "O" },
+            { name: "フッ素", symbol: "F" }, { name: "ネオン", symbol: "Ne" },
+            { name: "ナトリウム", symbol: "Na" }, { name: "マグネシウム", symbol: "Mg" },
+            { name: "アルミニウム", symbol: "Al" }, { name: "ケイ素", symbol: "Si" },
+            { name: "リン", symbol: "P" }, { name: "硫黄", symbol: "S" },
+            { name: "塩素", symbol: "Cl" }, { name: "アルゴン", symbol: "Ar" },
+            { name: "カリウム", symbol: "K" }, { name: "カルシウム", symbol: "Ca" },
+            { name: "銅", symbol: "Cu" }, { name: "銀", symbol: "Ag" },
+            { name: "鉄", symbol: "Fe" }, { name: "金", symbol: "Au" }
+        ];
+        let shuffledElementQuestions = [];
+        let currentElementQuestionIndex = 0;
+        let elementScore = 0;
+        let elementTimerId = null;
+        let elementTimeLeft = 60;
+        let missedElementQuestions = []; 
+
+        // ★ 回答中の連打を防ぐフラグ
+        let isAnswering = false;
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 共通要素 ---
+            const modeSelectionScreen = document.getElementById('mode-selection');
+            const resultsScreen = document.getElementById('results-screen');
+            const scoreEl = document.getElementById('score');
+            const totalQuestionsElText = document.getElementById('total-questions-text');
+            const missedQuestionsContainer = document.getElementById('missed-questions-container'); 
+            const restartBtn = document.getElementById('restart-btn');
+
+            // --- 選択式クイズの要素 ---
+            const mcQuizContainer = document.getElementById('multiple-choice-quiz');
+            const quizBody = document.getElementById('quiz-body');
+            const questionNumberEl = document.getElementById('question-number');
+            const questionTextEl = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const hintBtn = document.getElementById('hint-btn');
+            const hintBox = document.getElementById('hint-box');
+            const hintTextEl = document.getElementById('hint-text');
+            const rationaleBox = document.getElementById('rationale-box');
+            const rationaleLabel = document.getElementById('rationale-label');
+            const rationaleTextEl = document.getElementById('rationale-text');
+            const nextBtn = document.getElementById('next-btn');
+
+            let currentQuestions = [];
+            let currentQuestionIndex = 0;
+            let mcScore = 0;
+            let answerSelected = false;
+
+            // --- 入力式クイズの要素 ---
+            const inputQuizContainer = document.getElementById('input-challenge-quiz');
+            const timerEl = document.getElementById('timer');
+            const inputScoreEl = document.getElementById('input-score');
+            const inputQuestionTextEl = document.getElementById('input-question-text');
+            const inputForm = document.getElementById('input-form');
+            const chemInput = document.getElementById('chem-input');
+            const inputFeedbackEl = document.getElementById('input-feedback');
+
+            // --- 元素記号クイズの要素 ---
+            const elementQuizContainer = document.getElementById('element-symbol-quiz');
+            const elementTimerEl = document.getElementById('element-timer');
+            const elementScoreEl = document.getElementById('element-score');
+            const elementQuestionTextEl = document.getElementById('element-question-text');
+            const elementForm = document.getElementById('element-form');
+            const elementInput = document.getElementById('element-input');
+            const elementFeedbackEl = document.getElementById('element-feedback');
+
+            // --- モード選択ボタン ---
+            const startMcBtn = document.getElementById('start-mc-btn');
+            const startInputBtn = document.getElementById('start-input-btn');
+            const startElementBtn = document.getElementById('start-element-btn');
+
+            
+            // --- 化学式フォーマット関数 (Unicode使用) ---
+            function formatChem(text) {
+                if (!text) return '';
+
+                // Unicodeマップ
+                const subMap = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+                const supMap = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
+
+                // $...$ と $\text{...}$ のラッパーを削除
+                let formatted = text.replace(/\$\\text\{([^\}]+)\}\$/g, '$1');
+                formatted = formatted.replace(/\$([^\$]+)\$/g, '$1');
+
+                // LaTeXコマンドの処理
+                formatted = formatted.replace(/\\rightarrow/g, '→');
+                formatted = formatted.replace(/\\text/g, '');
+
+                // スーパースクリプト (例: Cu^{2+} -> Cu²⁺, H^+ -> H⁺)
+                formatted = formatted.replace(/\^\{([\d\+\-]+)\}/g, (match, chars) => {
+                    return chars.split('').map(c => supMap[c] || c).join('');
+                });
+                formatted = formatted.replace(/\^([\d\+\-])/g, (match, char) => {
+                    return supMap[char] || char;
+                });
+
+                // サブスクリプト (例: H_{2}O -> H₂O, H_2 -> H₂)
+                formatted = formatted.replace(/_\{([\d]+)\}/g, (match, nums) => {
+                    return nums.split('').map(n => subMap[n] || n).join('');
+                });
+                formatted = formatted.replace(/_(\d)/g, (match, num) => {
+                    return subMap[num] || num;
+                });
+
+                return formatted;
+            }
+
+            // --- 選択式クイズ (Multiple Choice) ---
+
+            function startMultipleChoiceQuiz() {
+                modeSelectionScreen.classList.add('hidden');
+                mcQuizContainer.classList.remove('hidden');
+
+                const originalData = JSON.parse(document.getElementById('quiz-data').textContent);
+                currentQuestions = originalData.Oi.map(q => ({
+                    question: formatChem(q.question),
+                    hint: formatChem(q.hint),
+                    options: q.MB.map(opt => ({
+                        text: formatChem(opt.text),
+                        isCorrect: opt.Ir,
+                        rationale: formatChem(opt.JH)
+                    }))
+                }));
+
+                currentQuestions.sort(() => Math.random() - 0.5); 
+                currentQuestionIndex = 0;
+                mcScore = 0;
+                nextBtn.textContent = '次へ';
+                
+                loadMcQuestion();
+            }
+
+            function loadMcQuestion() {
+                resetMcState();
+                
+                if (currentQuestionIndex >= currentQuestions.length) {
+                    showResults(mcScore, currentQuestions.length, '選択式'); 
+                    return;
+                }
+
+                const question = currentQuestions[currentQuestionIndex];
+                
+                questionNumberEl.textContent = `質問 ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+                questionTextEl.innerHTML = question.question;
+                
+                question.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.innerHTML = option.text;
+                    button.classList.add('option-btn', 'w-full', 'p-4', 'border-2', 'border-gray-300', 'rounded-lg', 'text-left', 'transition-all', 'duration-150');
+                    button.dataset.index = index;
+                    button.addEventListener('click', selectAnswer);
+                    optionsContainer.appendChild(button);
+                });
+            }
+
+            function resetMcState() {
+                answerSelected = false;
+                nextBtn.disabled = true;
+                hintBtn.disabled = false;
+                hintBox.classList.add('hidden');
+                rationaleBox.classList.add('hidden');
+                
+                while (optionsContainer.firstChild) {
+                    optionsContainer.removeChild(optionsContainer.firstChild);
+                }
+            }
+
+            function selectAnswer(e) {
+                if (answerSelected) return;
+                answerSelected = true;
+                nextBtn.disabled = false;
+                hintBtn.disabled = true;
+
+                const selectedButton = e.currentTarget;
+                const selectedIndex = parseInt(selectedButton.dataset.index);
+                const question = currentQuestions[currentQuestionIndex];
+                const correctOption = question.options.find(opt => opt.isCorrect);
+                const isCorrect = question.options[selectedIndex].isCorrect;
+
+                selectedButton.classList.add('selected');
+                Array.from(optionsContainer.children).forEach(btn => { btn.disabled = true; });
+
+                if (isCorrect) {
+                    mcScore++;
+                    selectedButton.classList.add('correct');
+                    rationaleLabel.textContent = '正解！';
+                    rationaleLabel.className = 'text-sm font-semibold text-green-700';
+                    rationaleBox.className = 'p-4 rounded-lg bg-green-50 border border-green-200';
+                    rationaleTextEl.className = 'text-sm text-green-600';
+                } else {
+                    selectedButton.classList.add('incorrect');
+                    rationaleLabel.textContent = '不正解...';
+                    rationaleLabel.className = 'text-sm font-semibold text-red-700';
+                    rationaleBox.className = 'p-4 rounded-lg bg-red-50 border border-red-200';
+                    rationaleTextEl.className = 'text-sm text-red-600';
+
+                    const correctButton = optionsContainer.querySelector(`button[data-index="${question.options.indexOf(correctOption)}"]`);
+                    correctButton.classList.add('correct');
+                }
+                
+                rationaleTextEl.innerHTML = correctOption.rationale;
+                rationaleBox.classList.remove('hidden');
+
+                if (currentQuestionIndex === currentQuestions.length - 1) {
+                    nextBtn.textContent = '結果を見る';
+                }
+            }
+
+            // --- タイムアタック (入力式) クイズ ---
+
+            function startInputChallenge() {
+                isAnswering = false; // ★回答フラグリセット
+                modeSelectionScreen.classList.add('hidden');
+                inputQuizContainer.classList.remove('hidden');
+
+                shuffledInputQuestions = [...inputQuizData].sort(() => Math.random() - 0.5);
+                currentInputQuestionIndex = 0;
+                inputScore = 0;
+                timeLeft = 60;
+                missedInputQuestions = []; 
+
+                inputScoreEl.textContent = `スコア: 0`;
+                timerEl.textContent = timeLeft;
+                inputFeedbackEl.innerHTML = '';
+                
+                loadInputQuestion();
+                startTimer();
+            }
+
+            function loadInputQuestion() {
+                if (currentInputQuestionIndex >= shuffledInputQuestions.length) {
+                    currentInputQuestionIndex = 0;
+                    shuffledInputQuestions.sort(() => Math.random() - 0.5);
+                }
+                
+                const question = shuffledInputQuestions[currentInputQuestionIndex];
+                inputQuestionTextEl.textContent = question.question;
+                chemInput.value = '';
+                chemInput.focus();
+            }
+
+            function startTimer() {
+                clearInterval(timerId); 
+                timerId = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = timeLeft;
+                    if (timeLeft <= 0) {
+                        endInputChallenge();
+                    }
+                }, 1000);
+            }
+
+            function endInputChallenge() {
+                clearInterval(timerId);
+                timerId = null;
+                isAnswering = true; // ★タイマー切れ後は入力を受け付けない
+                inputQuizContainer.classList.add('hidden');
+                showResults(inputScore, null, 'タイムアタック', missedInputQuestions); 
+            }
+
+            function normalizeChemInput(str) {
+                return str.replace(/\s+/g, '');
+            }
+
+            function handleInputSubmit(e) {
+                e.preventDefault();
+                // ★フラグチェックと時間切れチェック
+                if (isAnswering || timeLeft <= 0) return; 
+                isAnswering = true; // ★ロック
+
+                const userAnswer = chemInput.value;
+                const currentQuestion = shuffledInputQuestions[currentInputQuestionIndex];
+                const correctAnswer = currentQuestion.answer;
+
+                if (normalizeChemInput(userAnswer) === normalizeChemInput(correctAnswer)) {
+                    inputScore++;
+                    inputScoreEl.textContent = `スコア: ${inputScore}`;
+                    inputFeedbackEl.innerHTML = `<p class="text-green-600 font-semibold">正解！</p>`;
+                } else {
+                    inputFeedbackEl.innerHTML = `
+                        <p class="text-red-600 font-semibold">不正解...</p>
+                        <p class="text-sm text-gray-700">正解は: ${correctAnswer}</p>
+                    `;
+                    missedInputQuestions.push({ 
+                        question: currentQuestion.question, 
+                        userAnswer: userAnswer, 
+                        correctAnswer: correctAnswer 
+                    });
+                }
+
+                currentInputQuestionIndex++;
+                
+                setTimeout(() => {
+                    if (timeLeft > 0) { 
+                        inputFeedbackEl.innerHTML = '';
+                        loadInputQuestion();
+                    }
+                    isAnswering = false; // ★ロック解除
+                }, 700); 
+            }
+
+
+            // --- タイムアタック (元素記号) クイズ ---
+
+            function startElementChallenge() {
+                isAnswering = false; // ★回答フラグリセット
+                modeSelectionScreen.classList.add('hidden');
+                elementQuizContainer.classList.remove('hidden');
+
+                shuffledElementQuestions = [...elementQuizData].sort(() => Math.random() - 0.5);
+                currentElementQuestionIndex = 0;
+                elementScore = 0;
+                elementTimeLeft = 60;
+                missedElementQuestions = []; 
+
+                elementScoreEl.textContent = `スコア: 0`;
+                elementTimerEl.textContent = elementTimeLeft;
+                elementFeedbackEl.innerHTML = '';
+                
+                loadElementQuestion();
+                startElementTimer();
+            }
+
+            function loadElementQuestion() {
+                if (currentElementQuestionIndex >= shuffledElementQuestions.length) {
+                    currentElementQuestionIndex = 0;
+                    shuffledElementQuestions.sort(() => Math.random() - 0.5);
+                }
+                
+                const question = shuffledElementQuestions[currentElementQuestionIndex];
+                elementQuestionTextEl.textContent = question.name;
+                elementInput.value = '';
+                elementInput.focus();
+            }
+
+            function startElementTimer() {
+                clearInterval(elementTimerId); 
+                elementTimerId = setInterval(() => {
+                    elementTimeLeft--;
+                    elementTimerEl.textContent = elementTimeLeft;
+                    if (elementTimeLeft <= 0) {
+                        endElementChallenge();
+                    }
+                }, 1000);
+            }
+
+            function endElementChallenge() {
+                clearInterval(elementTimerId);
+                elementTimerId = null;
+                isAnswering = true; // ★タイマー切れ後は入力を受け付けない
+                elementQuizContainer.classList.add('hidden');
+                showResults(elementScore, null, '元素記号', missedElementQuestions); 
+            }
+
+            function handleElementSubmit(e) {
+                e.preventDefault();
+                // ★フラグチェックと時間切れチェック
+                if (isAnswering || elementTimeLeft <= 0) return; 
+                isAnswering = true; // ★ロック
+
+                const userAnswer = elementInput.value.trim(); 
+                const currentQuestion = shuffledElementQuestions[currentElementQuestionIndex];
+                const correctAnswer = currentQuestion.symbol;
+
+                if (userAnswer === correctAnswer) {
+                    elementScore++;
+                    elementScoreEl.textContent = `スコア: ${elementScore}`;
+                    elementFeedbackEl.innerHTML = `<p class="text-green-600 font-semibold">正解！</p>`;
+                } else {
+                    elementFeedbackEl.innerHTML = `
+                        <p class="text-red-600 font-semibold">不正解...</p>
+                        <p class="text-sm text-gray-700">正解は: ${correctAnswer}</p>
+                    `;
+                    missedElementQuestions.push({
+                        question: currentQuestion.name,
+                        userAnswer: userAnswer,
+                        correctAnswer: correctAnswer
+                    });
+                }
+
+                currentElementQuestionIndex++;
+                
+                setTimeout(() => {
+                    if (elementTimeLeft > 0) { 
+                        elementFeedbackEl.innerHTML = '';
+                        loadElementQuestion();
+                    }
+                    isAnswering = false; // ★ロック解除
+                }, 700); 
+            }
+
+
+            // --- 共通の関数 ---
+
+            function showResults(finalScore, totalQuestions, mode, missedQuestions = []) {
+                mcQuizContainer.classList.add('hidden');
+                inputQuizContainer.classList.add('hidden');
+                elementQuizContainer.classList.add('hidden');
+                resultsScreen.classList.remove('hidden');
+                
+                scoreEl.textContent = finalScore;
+                
+                if (mode === '選択式') {
+                    totalQuestionsElText.textContent = `${totalQuestions} 問中`;
+                } else if (mode === 'タイムアタック') {
+                    totalQuestionsElText.textContent = `問正解しました！ (化学反応式)`;
+                } else if (mode === '元素記号') {
+                    totalQuestionsElText.textContent = `問正解しました！ (元素記号)`;
+                }
+
+                missedQuestionsContainer.innerHTML = ''; 
+                if (missedQuestions.length > 0) {
+                    let html = '<h3 class="text-lg font-semibold mb-2 text-gray-800 text-center">間違えた問題</h3><ul class="space-y-3">';
+                    // ★ 修正： `font-mono` を使い、見やすくする
+                    missedQuestions.forEach(item => {
+                        html += `
+                            <li class="p-3 bg-white border border-gray-200 rounded-md text-sm">
+                                <p class="font-semibold text-gray-700">${item.question}</p>
+                                <p class="text-red-600">あなたの回答: <span class="font-mono bg-red-50 px-1 py-0.5 rounded">${item.userAnswer || "（無回答）"}</span></G>
+                                <p class="text-green-600">正しい答え: <span class="font-mono bg-green-50 px-1 py-0.5 rounded">${item.correctAnswer}</span></p>
+                            </li>
+                        `;
+                    });
+                    html += '</ul>';
+                    missedQuestionsContainer.innerHTML = html;
+                } else if (mode !== '選択式') { // 選択式以外で、間違いがなかった場合
+                     missedQuestionsContainer.innerHTML = '<p class="text-center text-green-600 font-semibold">全問正解です！すごい！</p>';
+                } else {
+                    missedQuestionsContainer.innerHTML = '';
+                }
+            }
+
+            function resetToModeSelection() {
+                resultsScreen.classList.add('hidden');
+                mcQuizContainer.classList.add('hidden');
+                inputQuizContainer.classList.add('hidden');
+                elementQuizContainer.classList.add('hidden');
+                modeSelectionScreen.classList.remove('hidden');
+                
+                isAnswering = false; // ★フラグリセット
+                missedQuestionsContainer.innerHTML = '';
+
+                if (timerId) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+                if (elementTimerId) {
+                    clearInterval(elementTimerId);
+                    elementTimerId = null;
+                }
+            }
+
+
+            // --- イベントリスナーの登録 ---
+            startMcBtn.addEventListener('click', startMultipleChoiceQuiz);
+            startInputBtn.addEventListener('click', startInputChallenge);
+            startElementBtn.addEventListener('click', startElementChallenge);
+            
+            // 選択式
+            nextBtn.addEventListener('click', () => {
+                currentQuestionIndex++;
+                loadMcQuestion();
+            });
+            hintBtn.addEventListener('click', () => {
+                const question = currentQuestions[currentQuestionIndex];
+                hintTextEl.innerHTML = question.hint;
+                hintBox.classList.remove('hidden');
+                hintBtn.disabled = true;
+            });
+            
+            // 入力式
+            inputForm.addEventListener('submit', handleInputSubmit);
+
+            // 元素記号
+            elementForm.addEventListener('submit', handleElementSubmit);
+
+            // 結果画面
+            restartBtn.addEventListener('click', resetToModeSelection);
+        });
+    </script>
+</body>
+</html>
